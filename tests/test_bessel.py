@@ -123,7 +123,7 @@ class TestBesselFunctions:
             -6.63101 + 0.134375j,
         ]
 
-        for n in range(1, 4):
+        for n in range(4):
             result = d_spherical_h1(n, self.Z)
             assert result.real == pytest.approx(expected[n].real, abs=self.TOLERANCE)
             assert result.imag == pytest.approx(expected[n].imag, abs=self.TOLERANCE)
@@ -138,7 +138,7 @@ class TestBesselFunctions:
             6.7352 - 0.190747j,
         ]
 
-        for n in range(1, 4):
+        for n in range(4):
             result = d_spherical_h2(n, self.Z)
             assert result.real == pytest.approx(expected[n].real, abs=self.TOLERANCE)
             assert result.imag == pytest.approx(expected[n].imag, abs=self.TOLERANCE)
@@ -168,7 +168,7 @@ class TestBesselFunctions:
             -7.21074 + 2.17743j,
         ]
 
-        for n in range(1, 4):
+        for n in range(4):
             result = d_riccati_bessel_h1(n, self.Z)
             assert result.real == pytest.approx(expected[n].real, abs=self.TOLERANCE)
             assert result.imag == pytest.approx(expected[n].imag, abs=self.TOLERANCE)
@@ -183,7 +183,7 @@ class TestBesselFunctions:
             7.38174 - 2.366j,
         ]
 
-        for n in range(1, 4):
+        for n in range(4):
             result = d_riccati_bessel_h2(n, self.Z)
             assert result.real == pytest.approx(expected[n].real, abs=self.TOLERANCE)
             assert result.imag == pytest.approx(expected[n].imag, abs=self.TOLERANCE)
@@ -199,3 +199,18 @@ def test_asymptotic_spherical_h1():
         result = spherical_h1(n, z)
         assert result.real == pytest.approx(expected.real, abs=tolerance)
         assert result.imag == pytest.approx(expected.imag, abs=tolerance)
+
+
+@pytest.mark.parametrize("z", [1.0, 0.3, 7.5, 1.5 - 0.5j])
+def test_hankel_derivatives_at_order_zero(z):
+    """Order zero has closed forms; the old formulas asked SciPy for order -1 and gave NaN.
+
+    h_0^(1)(z) = -i exp(iz)/z and h_0^(2)(z) = i exp(-iz)/z (DLMF 10.49), so
+    (z h_0^(1))' = exp(iz) and (z h_0^(2))' = exp(-iz).
+    """
+    dh1 = np.exp(1j * z) * (1 / z + 1j / z**2)
+    dh2 = np.exp(-1j * z) * (1 / z - 1j / z**2)
+    np.testing.assert_allclose(d_spherical_h1(0, z), dh1, rtol=1e-13)
+    np.testing.assert_allclose(d_spherical_h2(0, z), dh2, rtol=1e-13)
+    np.testing.assert_allclose(d_riccati_bessel_h1(0, z), np.exp(1j * z), rtol=1e-13)
+    np.testing.assert_allclose(d_riccati_bessel_h2(0, z), np.exp(-1j * z), rtol=1e-13)

@@ -95,14 +95,14 @@ def d_spherical_h1(n, z):
     """
     Derivative of the spherical Hankel function of the first kind h_n^{(1)}'(z).
     """
-    return 0.5 * (spherical_h1(n - 1, z) - spherical_h1(n, z) / z - spherical_h1(n + 1, z))
+    return n * spherical_h1(n, z) / z - spherical_h1(n + 1, z)
 
 
 def d_spherical_h2(n, z):
     """
     Derivative of the spherical Hankel function of the second kind h_n^{(2)}'(z).
     """
-    return 0.5 * (spherical_h2(n - 1, z) - spherical_h2(n, z) / z - spherical_h2(n + 1, z))
+    return n * spherical_h2(n, z) / z - spherical_h2(n + 1, z)
 
 
 def d_riccati_bessel_jn(n, z):
@@ -116,11 +116,11 @@ def d_riccati_bessel_h1(n, z):
     """
     Derivative of the Riccati-Bessel function of the second kind ξ_n'(z).
     """
-    return 0.5 * (z * spherical_h1(n - 1, z) + spherical_h1(n, z) - z * spherical_h1(n + 1, z))
+    return (n + 1) * spherical_h1(n, z) - z * spherical_h1(n + 1, z)
 
 
 def d_riccati_bessel_h2(n, z):
     """
     Derivative of the Riccati-Bessel function of the third kind ζ_n'(z).
     """
-    return 0.5 * (z * spherical_h2(n - 1, z) + spherical_h2(n, z) - z * spherical_h2(n + 1, z))
+    return (n + 1) * spherical_h2(n, z) - z * spherical_h2(n + 1, z)

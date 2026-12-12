@@ -3,6 +3,7 @@ Changelog
 
 Unreleased
 ----------
+*   ``bessel.d_spherical_h1``, ``d_spherical_h2``, ``d_riccati_bessel_h1`` and ``d_riccati_bessel_h2`` returned NaN at order zero, because their formulas asked SciPy for order n - 1.  They now use the upward forms n h_n/z - h_{n+1} and (n+1) h_n - z h_{n+1}, as the ``jn`` helpers already did.  The Mie series starts at n = 1, so scattering results were unaffected
 *   fix typos in docstrings: "coefficents" in the ``an_bn`` kernels of both backends and "comparision" in ``miepython/examples/01_dielectric.py`` (#39, thanks @kayaal34)
 *   explain in the README's citation section that the DOI given is Zenodo's concept DOI, which resolves to the newest release, and that every release also has its own DOI for citing an exact version
 *   make the ``CITATION.cff`` message self-contained.  Zenodo copies it into a record's Notes without the citation GitHub shows beneath it, so "cite it as below" pointed at nothing; it now gives the DOI

@@ -179,16 +179,16 @@ def _vsh_components_base(n_terms, lambda0, m_index, r, theta, inside):
             n_factor1[large] = jn[large] / rho[large]
             n_factor2[large] = jn[large] * d_vals
     else:
-        # xi'_n needs h1 at orders n-1, n and n+1, so evaluating orders 0..n_terms+1
-        # in one call and slicing costs a quarter of what four separate calls do --
-        # and h1 at order n is then shared instead of computed twice.
-        h_all = spherical_h1(np.arange(0, n_terms + 2, dtype=np.int64), rho)
-        h1 = h_all[:, 1 : n_terms + 1]
+        # xi'_n needs h1 at orders n and n+1, so evaluating orders 1..n_terms+1
+        # in one call and slicing is far cheaper than separate calls -- and h1 at
+        # order n is then shared instead of computed twice.
+        h_all = spherical_h1(np.arange(1, n_terms + 2, dtype=np.int64), rho)
+        h1 = h_all[:, 0:n_terms]
         m_factor = h1
         n_factor1 = h1 / rho
         # d_riccati_bessel_h1 written out on the cached values; identical arithmetic,
         # and tests/test_field.py pins it against that function so the two cannot drift
-        d_xi = 0.5 * (rho * h_all[:, 0:n_terms] + h1 - rho * h_all[:, 2 : n_terms + 2])
+        d_xi = (n_arr + 1.0) * h1 - rho * h_all[:, 1 : n_terms + 1]
         n_factor2 = d_xi / rho
 
     sin_theta = np.sin(theta)[:, np.newaxis]

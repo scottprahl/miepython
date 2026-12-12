@@ -677,8 +677,8 @@ def test_the_inlined_riccati_derivative_matches_bessel_py():
     n_int = np.arange(1, n_terms + 1, dtype=np.int64)
     rho = np.array([0.3, 1.0, 4.5, 12.0, 40.0])[:, np.newaxis]
 
-    h_all = spherical_h1(np.arange(0, n_terms + 2, dtype=np.int64), rho)
-    inlined = 0.5 * (rho * h_all[:, 0:n_terms] + h_all[:, 1 : n_terms + 1] - rho * h_all[:, 2 : n_terms + 2])
+    h_all = spherical_h1(np.arange(1, n_terms + 2, dtype=np.int64), rho)
+    inlined = (n_int + 1.0) * h_all[:, 0:n_terms] - rho * h_all[:, 1 : n_terms + 1]
 
     np.testing.assert_array_equal(inlined, d_riccati_bessel_h1(n_int, rho))
 
