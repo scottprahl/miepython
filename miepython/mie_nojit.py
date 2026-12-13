@@ -457,13 +457,24 @@ def _small_conducting_sphere_py(_m, x):
         qback: the backscatter efficiency
         g: the average cosine of the scattering phase function
     """
-    ahat1 = complex(0, 2.0 / 3.0 * (1 - 0.2 * x**2))
-    ahat1 /= complex(1 - 0.5 * x**2, 2.0 / 3.0 * x**3)
+    # a_n = psi_n'/xi_n' and b_n = psi_n/xi_n (B&H eq. 4.88 as m -> inf), written as
+    # a_n = ahat_n x^3.  For n = 1 the numerator and denominator are expanded separately:
+    #   ahat1 = (2i/3) [3 psi_1'/(2x)] / [cos x + x sin x - x^2 cos x + i x^2 psi_1']
+    #   bhat1 = (-i/3) [3 psi_1/x^2] / [x chi_1 - i x psi_1]
+    # keeping x^4 in the real parts and x^5 in the imaginary ones; n = 2 carries its
+    # relative x^2 correction and n = 3 its leading term, which qback needs.  Each
+    # efficiency then has a relative error O(x^6), below 1e-7 for x < 0.1.
+    x2 = x * x
+    x4 = x2 * x2
+    ahat1 = complex(0.0, 2.0 / 3.0 * (1 - x2 / 5 + 3 * x4 / 280))
+    ahat1 /= complex(1 - x2 / 2 + 3 * x4 / 8, 2.0 / 3.0 * x**3 * (1 - x2 / 5))
 
-    bhat1 = complex(0.0, (x**2 - 10.0) / 30.0)
-    bhat1 /= complex(1 + 0.5 * x**2, -(x**3) / 3.0)
-    ahat2 = complex(0.0, x**2 / 30.0)
-    bhat2 = complex(0.0, -(x**2) / 45.0)
+    bhat1 = complex(0.0, -1.0 / 3.0 * (1 - x2 / 10 + x4 / 280))
+    bhat1 /= complex(1 + x2 / 2 - x4 / 8, -(x**3) / 3.0 * (1 - x2 / 10))
+    ahat2 = complex(0.0, x2 / 30.0 * (1 - 5 * x2 / 42))
+    bhat2 = complex(0.0, -x2 / 45.0 * (1 - 5 * x2 / 21))
+    ahat3 = complex(0.0, 4 * x4 / 4725)
+    bhat3 = complex(0.0, -x4 / 1575)
 
     qsca = x**4 * (6 * np.abs(ahat1) ** 2 + 6 * np.abs(bhat1) ** 2 + 10 * np.abs(ahat2) ** 2 + 10 * np.abs(bhat2) ** 2)
     qext = qsca
@@ -472,7 +483,7 @@ def _small_conducting_sphere_py(_m, x):
     g += ahat1.real * bhat1.real
     g *= 6 * x**4 / qsca
 
-    qback = 9 * x**4 * np.abs(ahat1 - bhat1 - 5 / 3 * (ahat2 - bhat2)) ** 2
+    qback = 9 * x**4 * np.abs(ahat1 - bhat1 - 5 / 3 * (ahat2 - bhat2) + 7 / 3 * (ahat3 - bhat3)) ** 2
 
     return qext, qsca, qback, g
 

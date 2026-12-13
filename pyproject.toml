@@ -61,6 +61,8 @@ dev = [
   # Testing
   "pytest",
   "pytest-cov",
+  # convergence-order verdicts in tests/test_physverify.py
+  "physverify>=0.11",
   "requests",
   # miepython/examples and the notebooks plot; the package itself does not
   "matplotlib",
