@@ -22,11 +22,12 @@ Each reference below cites where it comes from.  None is derived from miepython 
 
 import numpy as np
 import pytest
-from physverify import check_order
 
 import miepython as mie
 from miepython import rayleigh
 
+# physverify is a local development tool; conda-forge and the GitHub jobs run without it
+check_order = pytest.importorskip("physverify").check_order
 field = pytest.importorskip("miepython.field")
 
 

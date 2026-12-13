@@ -55,7 +55,7 @@ jobs:
       - name: Measure combined coverage
         env:
           UV_PYTHON: "3.14"
-        run: make coverage
+        run: make coverage PYTEST_OPTS="--ignore=tests/test_physverify.py"
 
       - name: Upload the HTML report
         if: always()
@@ -147,12 +147,13 @@ jobs:
 
       # The backend is bound when miepython is first imported, so each
       # process tests only one of them, so run the suite once per backend.
+      # test_physverify.py is for local runs only (`make test`), not CI.
       - name: Run pytest with the pure python backend
         env:
           MIEPYTHON_USE_JIT: "0"
-        run: python -m pytest tests
+        run: python -m pytest tests --ignore=tests/test_physverify.py
 
       - name: Run pytest with the numba backend
         env:
           MIEPYTHON_USE_JIT: "1"
-        run: python -m pytest tests
+        run: python -m pytest tests --ignore=tests/test_physverify.py
