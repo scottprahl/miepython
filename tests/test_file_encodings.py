@@ -4,7 +4,7 @@
 when no ``encoding=`` is given.  On Linux and macOS that is UTF-8, so the omission is
 invisible; on Windows it is cp1252, which cannot decode most non-ASCII bytes.
 
-``tests/test_makefile.py`` was added with a bare ``MAKEFILE.read_text()`` and passed
+A test that parsed the Makefile was added with a bare ``MAKEFILE.read_text()`` and passed
 everywhere except the four Windows jobs in the CI matrix, where it died on the ``OK``
 and ``FAIL`` emoji in the Makefile's echo lines::
 

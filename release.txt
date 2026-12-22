@@ -1,36 +1,51 @@
-Releasing a new version (X.Y.Z below; tags have no "v" prefix)
+Releasing a new version (X.Y.Z)
 
-# update the version in miepython/__init__.py
-# update CHANGELOG.rst: rename the newest heading to "X.Y.Z (MM/DD/YYYY)"
-  git shortlog $(git describe --tags --abbrev=0)..HEAD
-  git commit miepython/__init__.py CHANGELOG.rst -m 'Bump version to X.Y.Z'
-  git push
+# 1. set __version__ in miepython/__init__.py
 
-# leave README.rst and CITATION.cff alone: the citation workflow
-# updates their version and date when the release is published
+# 2. make the top entry in CHANGELOG.rst "X.Y.Z (unreleased)"
+#    list any changed results or dropped python versions first
+  git log --oneline $(git describe --tags --abbrev=0)..HEAD
 
-# run sanity checks (after the bump, so the wheel carries the new version)
+# 3. write version and today's date to CITATION.cff, README.rst, and CHANGELOG.rst
+  make citation
+
+# 4. run all release checks, this also builds the JupyterLite site
+#    new files must be added to git first
+#    release-check fails if the version is not newer than every tag on github
   make rcheck
 
-# lite needs about 10 minutes for the changes to propagate
-  make lite-deploy
-  open https://scottprahl.github.io/miepython/
+# 5. commit so that the tag contains the correct citation
+  git commit -m 'release X.Y.Z' miepython/__init__.py CITATION.cff README.rst CHANGELOG.rst
+  git push
 
-# create release tag on github
+# 6. make sure that nothing is left uncommitted, then test on linux, macos, and
+#    windows and wait until everything passes
+  git status
+  gh workflow run test.yaml
+  open https://github.com/scottprahl/miepython/actions
+
+# 7. if today is not the date in CHANGELOG.rst, change the date there by hand and
+#    repeat steps 3 and 5
+
+# 8. deploy the JupyterLite site that rcheck built
+  make lite-deploy
+
+# 9. create release tag on github, it must match __version__
   git tag X.Y.Z
   git push origin X.Y.Z
 
-# manually publish the release; publishing is what triggers
-# pypi.yaml (upload to PyPI) and citation.yaml (README/CITATION update)
-  open https://github.com/scottprahl/miepython/releases/new
+# 10. publish the release and paste in the notes from CHANGELOG.rst
+#     this starts the upload to pypi, which stops if the tag, version,
+#     changelog, and citation do not agree
+  open "https://github.com/scottprahl/miepython/releases/new?tag=X.Y.Z"
 
-# pull the citation commit the workflow pushed
-  git pull
-
-# verify action success
+# 11. verify success
   open https://github.com/scottprahl/miepython/actions
   open https://pypi.org/project/miepython/
-  open https://miepython.readthedocs.io
+  open https://app.readthedocs.org/projects/miepython/builds/
+  open https://doi.org/10.5281/zenodo.7949263
+  open https://scottprahl.github.io/miepython/
 
-# wait for feedstock update
+# 12. wait for feedstock update, and check that its minimum python and
+#     dependencies match pyproject.toml
   open https://github.com/conda-forge/miepython-feedstock

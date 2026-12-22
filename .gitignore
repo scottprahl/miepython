@@ -26,7 +26,8 @@ docs/api/
 # GitHub Pages
 .gh-pages/
 
-# Coverage
+# Coverage and release checks
+.rcheck/
 .coverage
 .coverage.*
 htmlcov/
