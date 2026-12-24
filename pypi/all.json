@@ -1,24 +1,24 @@
 {
   "miepython": {
     "releases": {
-      "3.4.0": [
+      "3.4.1": [
         {
           "comment_text": "",
           "digests": {
-            "md5": "16bb14ea4256398fd1eed807c1b7e89c",
-            "sha256": "1c973952f606e49975e148b616ca4ea1ebce367eeb682490569a1e95cb336323"
+            "md5": "970d63af360064f58bb6a2af894ad65c",
+            "sha256": "b08c5a82e73eb11acb901e32de8d7a211b59a3347dc928addaeb4ce0da8ef34a"
           },
           "downloads": -1,
-          "filename": "miepython-3.4.0-py3-none-any.whl",
+          "filename": "miepython-3.4.1-py3-none-any.whl",
           "has_sig": false,
-          "md5_digest": "16bb14ea4256398fd1eed807c1b7e89c",
+          "md5_digest": "970d63af360064f58bb6a2af894ad65c",
           "packagetype": "bdist_wheel",
           "python_version": "py3",
           "requires_python": ">=3.11",
-          "size": 64276,
-          "upload_time": "2026-11-26T19:25:38.783317Z",
-          "upload_time_iso_8601": "2026-11-26T19:25:38.783317Z",
-          "url": "./miepython-3.4.0-py3-none-any.whl",
+          "size": 65107,
+          "upload_time": "2026-12-24T02:33:03.287476Z",
+          "upload_time_iso_8601": "2026-12-24T02:33:03.287476Z",
+          "url": "./miepython-3.4.1-py3-none-any.whl",
           "yanked": false,
           "yanked_reason": null
         }
