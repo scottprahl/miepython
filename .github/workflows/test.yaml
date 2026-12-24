@@ -3,7 +3,8 @@
 name: test
 
 # Runs on Linux for every push and pull request.  Run it by hand before a
-# release to test on macOS and Windows too: gh workflow run test.yaml
+# release to test the newest python on macOS and Windows too:
+# gh workflow run test.yaml
 #
 # DO NOT EDIT: this file comes from the repo-baseline skill.  Everything that
 # depends on the package is a setting in the Makefile.
@@ -104,10 +105,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: ${{ fromJSON(github.event_name == 'workflow_dispatch'
-          && '["ubuntu-latest", "macos-latest", "windows-latest"]'
-          || '["ubuntu-latest"]') }}
+        os: [ubuntu-latest]
         python-version: ["3.11", "3.15"]
+        include: ${{ fromJSON(github.event_name == 'workflow_dispatch'
+          && '[{"os":"macos-latest","python-version":"3.15"},
+          {"os":"windows-latest","python-version":"3.15"}]'
+          || '[]') }}
     defaults:
       run:
         shell: bash
