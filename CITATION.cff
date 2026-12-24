@@ -1,12 +1,11 @@
 cff-version: 1.2.0
 type: software
-message: >-
-  Please cite the version of miepython you used. Its DOI appears in Zenodo's Versions
-  list. The DOI in this file covers all versions.
+message: Please cite the version of miepython you used. Its DOI appears in Zenodo's
+  Versions list. The DOI in this file covers all versions.
 title: 'miepython: Pure python calculation of Mie scattering'
-version: 3.4.0
+version: 3.4.1
 doi: 10.5281/zenodo.7949263
-date-released: '2026-11-26'
+date-released: '2026-12-23'
 url: https://doi.org/10.5281/zenodo.7949263
 repository-code: https://github.com/scottprahl/miepython
 license: MIT
@@ -35,7 +34,7 @@ preferred-citation:
   type: software
   title: 'miepython: Pure python calculation of Mie scattering'
   year: 2026
-  version: 3.4.0
+  version: 3.4.1
   doi: 10.5281/zenodo.7949263
   url: https://doi.org/10.5281/zenodo.7949263
   authors:

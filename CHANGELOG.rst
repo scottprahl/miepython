@@ -1,7 +1,7 @@
 Changelog
 =========
 
-3.4.1 (unreleased)
+3.4.1 (2026-12-23)
 ------------------
 * ``bessel.d_spherical_h1``, ``d_spherical_h2``, ``d_riccati_bessel_h1`` and ``d_riccati_bessel_h2`` returned NaN at order zero, because their formulas asked SciPy for order n - 1.  They now use the upward forms ``n h_n/z - h_{n+1}`` and ``(n+1) h_n - z h_{n+1}``, as the ``jn`` helpers already did.  The Mie series starts at n = 1, so scattering results were unaffected
 * the perfect-conductor small-sphere shortcut (x < 0.1) now keeps every term through relative x^4: the x^4 terms of a1 and b1, the x^2 correction to a2 and b2, and the leading octupole a3, b3, which backscattering needs.  qsca, qback and g were in error by O(x^4), 5e-5 at x = 0.099, a visible jump against the full series used from x = 0.1; the error is now O(x^6), below 1e-7.  Both backends
