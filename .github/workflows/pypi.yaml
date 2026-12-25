@@ -46,6 +46,8 @@ jobs:
           python -m pip install pyyaml
           python .github/scripts/update_citation.py --check --tag "$TAG"
 
+  # Not on macOS: `make rcheck` has tested it, and GitHub can take hours to find
+  # a free macOS machine.
   test:
     needs: check
     name: Python ${{ matrix.python-version }} on ${{ matrix.os }}
@@ -58,7 +60,6 @@ jobs:
         os: [ubuntu-latest]
         python-version: ["3.11", "3.15"]
         include:
-          - {os: macos-latest, python-version: "3.15"}
           - {os: windows-latest, python-version: "3.15"}
     defaults:
       run:

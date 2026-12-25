@@ -89,6 +89,9 @@ RCHECK_PREP     ?=
 # --- other differences ---
 # notebooks in docs/ to leave out of the JupyterLite site (names without spaces)
 LITE_SKIP_NOTEBOOKS ?=
+# target that uploads a different website, when gh-pages is not a JupyterLite site;
+# lite-deploy then refuses to run, because it would replace that website
+PAGES_TARGET    ?=
 # more files and directories for realclean to remove
 REALCLEAN_PATHS ?=
 
@@ -135,7 +138,7 @@ help:
 	@echo "  lite           - Build JupyterLite site into $(OUT_DIR)"
 	@echo "  lite-check     - Build site from existing dist/ and check it"
 	@echo "  lite-serve     - Serve $(OUT_DIR) at http://$(HOST):$(PORT)"
-	@echo "  lite-deploy    - Upload to github"
+	@echo "  lite-deploy    - $(if $(PAGES_TARGET),Not used here; run make $(PAGES_TARGET),Upload to github)"
 	@echo ""
 	@echo "Clean Targets:"
 	@echo "  clean          - Remove build caches and docs output"
@@ -362,6 +365,8 @@ lite-serve:
 
 .PHONY: lite-deploy
 lite-deploy:
+	@test -z "$(PAGES_TARGET)" || { \
+	  echo "❌ This would replace the website of $(PACKAGE). Run 'make $(PAGES_TARGET)' instead"; exit 1; }
 	@echo "==> Sanity check"
 	@test -d "$(OUT_DIR)" || { echo "❌ Run 'make lite' first"; exit 1; }
 
@@ -421,5 +426,5 @@ realclean: clean
 	@git worktree remove "$(WORKTREE)" --force 2>/dev/null || true
 	@git worktree prune || true
 	$(RMR) "$(WORKTREE)"
-	$(RMR) .venv $(REALCLEAN_PATHS)
+	$(RMR) .venv .mypy_cache $(REALCLEAN_PATHS)
 	@$(RM) uv.lock
