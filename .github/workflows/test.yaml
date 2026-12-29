@@ -6,6 +6,8 @@ name: test
 # release to test the newest python on macOS and Windows too:
 # gh workflow run test.yaml
 #
+# Coverage is not measured here.  `make rcheck` does that and updates the badge.
+#
 # DO NOT EDIT: this file comes from the repo-baseline skill.  Everything that
 # depends on the package is a setting in the Makefile.
 
@@ -39,65 +41,6 @@ jobs:
 
       - name: Run every linter, even if one fails
         run: make -k lint manifest-check pyroma-check
-
-  coverage:
-    name: Coverage
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write  # publishes the README badge to the badges branch
-
-    steps:
-      - name: Checkout sources
-        uses: actions/checkout@v7
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@v10.4.2
-        with:
-          enable-cache: true
-
-      - name: Measure coverage
-        run: make coverage
-
-      - name: Upload the HTML report
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: coverage-html
-          path: htmlcov/
-          retention-days: 14
-
-      # The README badge reads a shields.io endpoint file from the orphan
-      # `badges` branch.  It is published only from main.
-      - name: Publish the coverage badge
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        run: |
-          pct=$(uv run --extra dev coverage report --format=total \
-            --fail-under=0)
-          if [ "$pct" -ge 95 ]; then color=4c1
-          elif [ "$pct" -ge 80 ]; then color=yellow
-          else color=red; fi
-          printf '{"schemaVersion": 1, "label": "coverage", ' > badge.json
-          printf '"message": "%s%%", "color": "%s"}\n' "$pct" "$color" \
-            >> badge.json
-          cat badge.json
-
-          git fetch --depth=1 origin badges:refs/remotes/origin/badges || true
-          if git show origin/badges:coverage.json 2>/dev/null \
-              | cmp -s - badge.json; then
-            echo "badge unchanged"
-            exit 0
-          fi
-
-          dir="$RUNNER_TEMP/badges"
-          git worktree add --orphan -b badges "$dir"
-          mv badge.json "$dir/coverage.json"
-          cd "$dir"
-          git config user.name "github-actions[bot]"
-          git config user.email \
-            "41898282+github-actions[bot]@users.noreply.github.com"
-          git add coverage.json
-          git commit -q -m "Coverage badge: ${pct}%"
-          git push --force origin badges
 
   test:
     name: Python ${{ matrix.python-version }} on ${{ matrix.os }}

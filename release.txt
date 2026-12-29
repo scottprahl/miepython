@@ -10,12 +10,12 @@ Releasing a new version (X.Y.Z)
   make citation
 
 # 4. run all release checks, this also builds the JupyterLite site
-#    new files must be added to git first
+#    and updates the coverage badge.  new files must be added to git first
 #    release-check fails if the version is not newer than every tag on github
   make rcheck
 
 # 5. commit so that the tag contains the correct citation
-  git commit -m 'release X.Y.Z' miepython/__init__.py CITATION.cff README.rst CHANGELOG.rst
+  git commit -m 'release X.Y.Z' miepython/__init__.py CITATION.cff README.rst CHANGELOG.rst .github/coverage.json
   git push
 
 # 6. make sure that nothing is left uncommitted, then test on github and wait

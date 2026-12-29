@@ -17,7 +17,9 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-REPO = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["name"]
+PYPROJECT = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+# not the project name, because the name on pypi.org can be different
+REPO = PYPROJECT["tool"]["setuptools"]["dynamic"]["version"]["attr"].split(".")[0]
 VERSION = r"(\d+)\.(\d+)\.(\d+)"
 
 

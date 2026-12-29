@@ -21,7 +21,7 @@ this is what catches a ``__version__`` that was never bumped.
 The Zenodo DOI and URL are stable and are not modified.
 
 This file is identical in every repo and comes from the repo-baseline skill.
-PACKAGE is the project name in pyproject.toml.
+PACKAGE is the name that is imported, from the version in pyproject.toml.
 """
 
 from __future__ import annotations
@@ -35,7 +35,8 @@ from pathlib import Path
 
 import yaml
 
-PACKAGE = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))["project"]["name"]
+PYPROJECT = tomllib.loads(Path("pyproject.toml").read_text(encoding="utf-8"))
+PACKAGE = PYPROJECT["tool"]["setuptools"]["dynamic"]["version"]["attr"].split(".")[0]
 CITATION = Path("CITATION.cff")
 README = Path("README.rst")
 CHANGELOG = Path("CHANGELOG.rst")
