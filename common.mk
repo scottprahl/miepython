@@ -133,6 +133,7 @@ help:
 	@echo "  html-check     - Build docs, failing on any warning"
 	@echo "  wheel-test-X.Y - Test the wheel in dist/ using python X.Y"
 	@echo "  manifest-check - Validate MANIFEST"
+	@echo "  notebook-check - Find text in notebooks that the documentation cannot show"
 	@echo "  pylint-check   - Lint the package, tests, and scripts"
 	@echo "  pyroma-check   - Validate overall packaging"
 	@echo "  rst-check      - Validate all RST files"
@@ -244,7 +245,7 @@ dist-check:
 black:
 	$(RUN) black $(BLACK_TARGETS)
 
-LINTS           := ruff-check black-check pylint-check rst-check yaml-check $(EXTRA_LINTS)
+LINTS           := ruff-check black-check pylint-check rst-check yaml-check notebook-check $(EXTRA_LINTS)
 
 .PHONY: lint
 lint: $(LINTS)
@@ -268,6 +269,10 @@ rst-check:
 ifneq ($(strip $(RST_API_TARGETS)),)
 	@$(RUN) rstcheck --ignore-directives automodapi,automodule,mermaid $(RST_API_TARGETS)
 endif
+
+.PHONY: notebook-check
+notebook-check:
+	@$(UV) run --no-project python .github/scripts/check_notebooks.py
 
 .PHONY: ruff-check
 ruff-check:
